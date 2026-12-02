@@ -1,0 +1,85 @@
+/* Dark/night theme inspired by the high-contrast aviation-console feel of ADS-B Exchange. */
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #07111d;
+  --surface: #0d1b2a;
+  --surface-2: #13283a;
+  --text: #e8f0f5;
+  --muted: #9aabba;
+  --line: #203548;
+  --accent: #55d6be;
+  --accent-dark: #36b89f;
+  --shadow: 0 18px 50px rgba(0, 0, 0, 0.28);
+}
+
+html[data-theme="light"] {
+  color-scheme: light;
+}
+
+html[data-theme="dark"] body {
+  background-image: radial-gradient(ellipse at 75% 0%, rgba(35, 101, 125, 0.16), transparent 38%);
+}
+
+html[data-theme="dark"] .header {
+  background: rgba(7, 17, 29, 0.92);
+  border-bottom-color: rgba(32, 53, 72, 0.9);
+}
+
+html[data-theme="dark"] .hero-card {
+  border-color: var(--line);
+  background: radial-gradient(circle at 85% 12%, rgba(85, 214, 190, 0.17), transparent 36%), linear-gradient(145deg, #102436, #091522 70%);
+}
+
+html[data-theme="dark"] .skills-grid article:hover {
+  background: #142a3a;
+}
+
+html[data-theme="dark"] .project-card:hover {
+  border-color: #347b79;
+}
+
+.theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 40px;
+  flex: 0 0 auto;
+  padding: 0 13px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--text);
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: border-color 180ms ease, color 180ms ease, background 180ms ease, transform 180ms ease;
+}
+
+.theme-toggle:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  transform: translateY(-1px);
+}
+
+.theme-toggle:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.theme-toggle-icon {
+  font-size: 1rem;
+  line-height: 1;
+}
+
+@media (max-width: 680px) {
+  .theme-toggle {
+    min-height: 38px;
+    padding-inline: 10px;
+    font-size: 0.72rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .theme-toggle { transition: none; }
+}
